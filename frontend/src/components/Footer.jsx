@@ -88,7 +88,11 @@ function Footer() {
           <a href="#home">Home</a>
           <a href="#services">Services</a>
           <a href="#projects">Projects</a>
-          <a href="#pricing">Pricing</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#about">About</a>
+          <a href="#industries">Industries</a>
+          <a href="#why-choose-us">Why Choose Us</a>
+          <a href="#portfolio">Portfolio</a>
           <a href="#contact">Contact</a>
         </motion.div>
 
@@ -109,7 +113,7 @@ function Footer() {
           <h3>Follow Us</h3>
           <div className="socials">
             <motion.a
-              href="https://facebook.com"
+              href="https://www.facebook.com/profile.php?id=61592141585669"
               target="_blank"
               rel="noreferrer"
               aria-label="Facebook"
@@ -120,7 +124,7 @@ function Footer() {
               <FaFacebookF />
             </motion.a>
             <motion.a
-              href="https://instagram.com"
+              href="https://www.instagram.com/skwebsolutions8"
               target="_blank"
               rel="noreferrer"
               aria-label="Instagram"
@@ -131,7 +135,7 @@ function Footer() {
               <FaInstagram />
             </motion.a>
             <motion.a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/kutbuddin-shaikh"
               target="_blank"
               rel="noreferrer"
               aria-label="LinkedIn"
@@ -142,7 +146,7 @@ function Footer() {
               <FaLinkedinIn />
             </motion.a>
             <motion.a
-              href="https://github.com"
+              href="https://github.com/kutbuddin814"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub"

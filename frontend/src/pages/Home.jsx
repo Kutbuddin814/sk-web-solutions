@@ -14,11 +14,13 @@ import Testimonials from "../components/Testimonials";
 import CTA from "../components/CTA";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import LocalBusinessSchema from "../components/LocalBusinessSchema";
 
 function Home() {
   return (
     <>
       <SEO config={seoConfig.home} />
+      <LocalBusinessSchema />
 
       <Navbar />
 

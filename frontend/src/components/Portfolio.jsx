@@ -10,7 +10,7 @@ const projects = [
     category: "Travel Agency Website",
     description:
       "A modern travel agency website featuring tour packages, WhatsApp integration, enquiry forms and a responsive design.",
-    image: "/codenest-1.jpeg",
+    image: "/travel_javid.png",
     link: "https://www.javidtoursandtravels.co.in",
   },
   {
