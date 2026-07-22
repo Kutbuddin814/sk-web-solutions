@@ -1,55 +1,59 @@
+import React from "react";
 import { Helmet } from "react-helmet-async";
 
-function SEO({
-  title,
-  description,
-  keywords,
-  image = "https://skwebsolutions.co.in/preview.png",
-  url = "https://skwebsolutions.co.in",
-}) {
+function SEO({ config }) {
   return (
     <Helmet>
-      <html lang="en" />
-
-      <title>{title}</title>
+      <title>{config.title}</title>
 
       <meta charSet="UTF-8" />
 
-      <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+      />
 
-      <meta name="description" content={description} />
+      <meta name="description" content={config.description} />
 
-      <meta name="keywords" content={keywords} />
+      <meta name="keywords" content={config.keywords} />
 
       <meta name="author" content="SK Web Solutions" />
 
-      <meta name="robots" content="index, follow" />
+      <meta name="robots" content="index,follow" />
 
-      <link rel="canonical" href={url} />
-
-      {/* Open Graph */}
+      <link rel="canonical" href={config.url} />
 
       <meta property="og:type" content="website" />
 
-      <meta property="og:title" content={title} />
+      <meta property="og:title" content={config.title} />
 
-      <meta property="og:description" content={description} />
+      <meta property="og:description" content={config.description} />
 
-      <meta property="og:image" content={image} />
+      <meta
+        property="og:image"
+        content="https://skwebsolutions.co.in/preview.png"
+      />
 
-      <meta property="og:url" content={url} />
+      <meta property="og:url" content={config.url} />
 
       <meta property="og:site_name" content="SK Web Solutions" />
 
-      {/* Twitter */}
+      <meta
+        name="twitter:card"
+        content="summary_large_image"
+      />
 
-      <meta name="twitter:card" content="summary_large_image" />
+      <meta name="twitter:title" content={config.title} />
 
-      <meta name="twitter:title" content={title} />
+      <meta
+        name="twitter:description"
+        content={config.description}
+      />
 
-      <meta name="twitter:description" content={description} />
-
-      <meta name="twitter:image" content={image} />
+      <meta
+        name="twitter:image"
+        content="https://skwebsolutions.co.in/preview.png"
+      />
     </Helmet>
   );
 }

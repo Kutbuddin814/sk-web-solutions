@@ -5,10 +5,12 @@ import { handleButtonMouseMove } from "../utils/trackMouse";
 import logoImg from "../assets/logo.png"; 
 import "../styles/Navbar.css";
 
+// Added "About" link before "Contact"
 const menuLinks = [
   { id: "home", label: "Home" },
   { id: "services", label: "Services" },
   { id: "portfolio", label: "Portfolio" },
+  { id: "about", label: "About" },
   { id: "contact", label: "Contact" },
 ];
 
@@ -127,7 +129,6 @@ function Navbar() {
             className={`logoWrapper ${(!showLinks && !isMobile) ? "is-centered" : "is-left"}`}
           >
             <div className="logo" onClick={() => scrollTo("home")}>
-              {/* Text span has been removed here to leave only the graphic asset */}
               <img src={logoImg} alt="Logo" className="logoImg" />
             </div>
           </motion.div>
@@ -187,7 +188,7 @@ function Navbar() {
         </div>
       </motion.nav>
 
-      {/* Hardware Accelerated Drawer Overlay System */}
+      {/* Mobile Drawer Overlay System */}
       <AnimatePresence>
         {menuOpen && (
           <>
