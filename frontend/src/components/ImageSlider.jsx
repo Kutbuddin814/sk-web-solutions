@@ -1,7 +1,7 @@
 import React, { useState, useRef, useEffect } from "react";
 // Import your local custom image directly from your assets folder
 import travelJavid from "../assets/travel_javid.png";
-import "../styles/imageSlider.css";
+import "../styles/ImageSlider.css";
 
 function ImageSlider({ 
   // Configured with your asset as the default live layout view
