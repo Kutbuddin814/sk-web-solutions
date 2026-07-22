@@ -1,0 +1,360 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* ==========================================
+   NAVIGATION CANVAS
+========================================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 90px;
+  padding: 0 8%;
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.4);
+  transition: height 0.3s cubic-bezier(0.4, 0, 0.2, 1), background-color 0.3s ease, box-shadow 0.3s ease;
+  z-index: 1000;
+}
+
+.navbar.scrolled {
+  height: 72px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.04);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.7);
+}
+
+/* ==========================================
+   CONTAINER & RESPONSIVE POSITIONING SYSTEM
+========================================== */
+.navContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.logoWrapper {
+  display: flex;
+  align-items: center;
+  width: auto;
+}
+
+@media (min-width: 993px) {
+  .logoWrapper.is-centered {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .logoWrapper.is-left {
+    position: relative;
+    left: 0;
+    transform: translateX(0);
+  }
+}
+
+.desktopNavWrapper {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: opacity 0.3s ease;
+}
+
+.desktopNavWrapper.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.desktopNavWrapper.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* ==========================================
+   BRAND LOGO ARCHITECTURE
+========================================== */
+.logo {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.logo:hover {
+  transform: scale(1.02);
+}
+
+.logoImg {
+  height: 87px; /* Increased size to make the logo larger */
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.logo:hover .logoImg {
+  transform: rotate(8deg) scale(1.08);
+}
+
+/* ==========================================
+   DESKTOP ROUTE TOKENS
+========================================== */
+.navLinks.desktopMenu {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  list-style: none;
+}
+
+.navLinks.desktopMenu li {
+  position: relative;
+  padding: 10px 22px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  transition: color 0.25s ease;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.navLinks.desktopMenu li:hover {
+  color: #2563eb;
+}
+
+.nav-label-text {
+  position: relative;
+  z-index: 2;
+}
+
+.activeIndicator {
+  position: absolute;
+  inset: 0;
+  background: #eff6ff;
+  border-radius: 100px;
+  z-index: 1;
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.navLinks.desktopMenu li.active {
+  color: #2563eb;
+}
+
+/* ==========================================
+   INTERACTIVE CONVERSION SPOTLIGHT BUTTON
+========================================== */
+.btn.quoteBtn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 26px;
+  border: none;
+  outline: none;
+  border-radius: 100px;
+  cursor: pointer;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, color 0.25s ease;
+  z-index: 5;
+}
+
+.btn.quoteBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),  
+    rgba(255, 255, 255, 1) 0%,  
+    rgba(255, 255, 255, 1) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.btn.quoteBtn:hover::before {
+  opacity: 1;
+}
+
+.btn.quoteBtn:hover {
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.32);
+  color: #0f172a;
+}
+
+.btn.quoteBtn span {
+  position: relative;
+  z-index: 10 !important; 
+  pointer-events: none;
+}
+
+/* ==========================================
+   RESPONSIVE MOBILE OVERLAYS & DRAWER
+========================================== */
+.menuIcon {
+  display: none;
+  font-size: 22px;
+  color: #0f172a;
+  cursor: pointer;
+  z-index: 2000;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.menuIcon:hover {
+  color: #2563eb;
+  transform: scale(1.05);
+}
+
+.menuOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.3);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  z-index: 1050;
+}
+
+.mobileMenuContainer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 320px;
+  height: 100vh;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  -webkit-backdrop-filter: blur(30px);
+  border-left: 1px solid rgba(226, 232, 240, 0.6);
+  box-shadow: -15px 0 40px rgba(15, 23, 42, 0.06);
+  padding: 100px 24px 40px;
+  z-index: 1100;
+  box-sizing: border-box;
+}
+
+.drawerCloseIcon {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  font-size: 22px;
+  color: #475569;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(15, 23, 42, 0.03);
+  transition: all 0.2s ease;
+}
+
+.drawerCloseIcon:hover {
+  background: rgba(239, 68, 68, 0.1);
+  color: #ef4444;
+  transform: rotate(90deg);
+}
+
+.mobileNavLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.mobileNavLinks li {
+  padding: 14px 20px;
+  border-radius: 16px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #475569;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.mobileNavLinks li:hover {
+  background: rgba(37, 99, 235, 0.04);
+  color: #2563eb;
+}
+
+.mobileNavLinks li.activeMobile {
+  background: #eff6ff;
+  color: #2563eb;
+  border: 1px solid rgba(37, 99, 235, 0.15);
+}
+
+.mobileBtn {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+}
+
+/* ==========================================
+   BREAKPOINTS (DEVICE OPTIMIZATIONS)
+========================================== */
+@media (max-width: 992px) {
+  .desktopNavWrapper {
+    display: none !important;
+  }
+  
+  .menuIcon {
+    display: flex;
+  }
+  
+  .logoWrapper.is-centered,
+  .logoWrapper.is-left {
+    position: relative;
+    left: 0;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    padding: 0 24px;
+    height: 80px;
+  }
+  
+  .logoImg {
+    height: 65px; /* Balanced larger scaling for smaller display bounds */
+  }
+}
+
+@media (max-width: 480px) {
+  .mobileMenuContainer {
+    width: 100%;
+  }
+}
+
+@media (min-width: 1400px) {
+  .navbar {
+    padding: 0 10%;
+  }
+}

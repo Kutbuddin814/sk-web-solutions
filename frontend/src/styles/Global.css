@@ -1,0 +1,63 @@
+/* ==========================================================================
+   GLOBAL STYLE ENGINE AND VARIABLE ARCHITECTURE
+   ========================================================================== */
+:root {
+  /* Core Brand Identity Layout Gradients */
+  --bg: #ffffff;
+  --ink: #0f172a;
+  --accent: #2563eb;
+  --accent-light: #eff6ff;
+  --accent-solid-rgb: 37, 99, 235;
+  
+  --accent-2: #ff6224;
+  --accent-2-hover: #e04e13;
+
+  /* Global Interface Borders & Shapes */
+  --border-color: rgba(15, 23, 42, 0.08);
+  --radius-full: 100px;
+  
+  /* High-End Micro-Interaction Transitions */
+  --transition-fast: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ==========================================
+   DARK MODE TOKEN SELECTORS
+   ========================================== */
+.app.dark {
+  --bg: #0b0f19;
+  --ink: #ffffff;
+  --accent: #3b82f6;
+  --accent-light: rgba(59, 130, 246, 0.05);
+  --accent-solid-rgb: 59, 130, 246;
+  
+  --border-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ==========================================
+   SHIMMER CARD BASE ARCHITECTURE
+   ========================================== */
+.shimmer-card {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate; /* Locks child context layouts cleanly */
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+/* Shared metallic rotator for card borders */
+.shimmer-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  animation: rotateShimmer 10s linear infinite;
+  z-index: -2;
+  pointer-events: none;
+}
+
+@keyframes rotateShimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}

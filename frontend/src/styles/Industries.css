@@ -1,0 +1,296 @@
+.industries {
+  position: relative;
+  padding: 120px 8% 180px 8%; 
+  text-align: center;
+  background: radial-gradient(100% 100% at 50% 0%, #f8fafc 0%, #f1f5f9 100%);
+  overflow: hidden;
+}
+
+/* ==========================================
+   AMBIENT BACKGROUND BACKGROUND BLOBS
+========================================== */
+.industries .blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.industries .blob-ind-1 {
+  background: #2563eb;
+  top: -10%;
+  right: -10%;
+}
+
+.industries .blob-ind-2 {
+  background: #60a5fa;
+  bottom: -10%;
+  left: -10%;
+}
+
+.industriesHeader {
+  position: relative;
+  z-index: 10;
+  margin-bottom: 40px; 
+}
+
+.sectionSubtitle {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #2563eb;
+  display: inline-block;
+  margin-bottom: 12px;
+}
+
+.industries h2.shine-text-ind {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 0 0 18px 0;
+  letter-spacing: -1px;
+  background: linear-gradient(
+    90deg,
+    #0f172a 0%,
+    #0f172a 40%,
+    #2563eb 50%,
+    #0f172a 60%,
+    #0f172a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: indTextShine 8s linear infinite;
+}
+
+@keyframes indTextShine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.industries p {
+  color: #475569;
+  max-width: 650px;
+  margin: 0 auto;
+  font-size: 18px;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   PERSPECTIVE ORBIT CONTAINER GRID SYSTEM
+========================================== */
+.wheelWrapper {
+  position: relative;
+  width: 100%;
+  height: 380px; 
+  margin: 80px auto 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+  transform: perspective(1200px) rotateX(24deg); 
+  transform-style: preserve-3d;
+}
+
+.industryWheel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+.wheelCardPositioner {
+  position: absolute;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* ==========================================
+   IMAGE CARD ENGINE WITH DESIGN OVERLAPS
+========================================== */
+.industryCard {
+  position: absolute;
+  width: 170px;
+  height: 205px; 
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.05);
+  cursor: pointer;
+  background: #ffffff;
+  padding: 1px;
+  border: 1px solid rgba(15, 23, 42, 0.06);
+  box-sizing: border-box;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.card-inner-ind {
+  position: relative;
+  background: #ffffff;
+  border-radius: 23px;
+  padding: 12px; 
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  z-index: 1;
+}
+
+.industryCard:hover {
+  box-shadow: 0 25px 45px rgba(37, 99, 235, 0.15);
+  border-color: rgba(37, 99, 235, 0.25);
+}
+
+.imageContainer {
+  width: 100%;
+  height: 128px;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: #f8fafc;
+}
+
+.industryImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industryCard:hover .industryImg {
+  transform: scale(1.08);
+}
+
+.card-inner-ind .card-dock-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.05), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 23px;
+}
+
+.industryCard:hover .card-dock-glow {
+  opacity: 1;
+}
+
+.industryCard h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 12px 0 0 0;
+  letter-spacing: -0.3px;
+  text-align: center;
+  width: 100%;
+  display: block;
+}
+
+.mobileIndustryGrid {
+  display: none;
+}
+
+/* ==========================================
+   RESPONSIVE LAYOUT BREAKPOINTS (TABLETS & PHONES)
+========================================== */
+
+/* 1. TABLET BREAKPOINT (Adapts the wheel radius & scales cards smaller) */
+@media (max-width: 1024px) {
+  .wheelWrapper {
+    height: 300px;
+    margin: 60px auto 0 auto;
+  }
+  
+  .industryCard {
+    width: 135px;
+    height: 165px;
+    border-radius: 18px;
+  }
+  
+  .card-inner-ind {
+    border-radius: 17px;
+    padding: 8px;
+  }
+  
+  .imageContainer {
+    height: 95px;
+    border-radius: 12px;
+  }
+  
+  .industryCard h3 {
+    font-size: 11px;
+    margin: 8px 0 0 0;
+  }
+}
+
+/* 2. SMARTPHONE MOBILE BREAKPOINT (Transitions to sleek card layout grids) */
+@media (max-width: 768px) {
+  .industries {
+    padding: 60px 24px 80px 24px;
+  }
+
+  .industries h2.shine-text-ind {
+    font-size: 32px;
+  }
+  
+  .industries p {
+    font-size: 15px;
+  }
+
+  .wheelWrapper {
+    display: none; /* Safely shut off absolute wheel layering to prevent phone overlap bugs */
+  }
+
+  .mobileIndustryGrid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* 2 columns across on mobile viewport layout screens */
+    gap: 16px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+  }
+
+  .mobileCard.industryCard {
+    position: relative;
+    transform: none !important;
+    left: auto !important;
+    top: auto !important;
+    width: 100%;
+    height: auto;
+    min-height: 180px;
+    border-radius: 20px;
+  }
+  
+  .mobileCard .card-inner-ind {
+    border-radius: 19px;
+    padding: 10px;
+    justify-content: flex-start;
+  }
+  
+  .mobileCard .imageContainer {
+    height: 110px;
+    border-radius: 14px;
+  }
+  
+  .mobileCard h3 {
+    font-size: 13px;
+    margin: 10px 0 0 0;
+    white-space: normal;
+  }
+}
+
+/* Extreme narrow viewports (small phones) */
+@media (max-width: 480px) {
+  .mobileIndustryGrid {
+    grid-template-columns: 1fr; /* Drop into 1 clean single row stacking per layer */
+  }
+}

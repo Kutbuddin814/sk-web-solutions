@@ -1,0 +1,410 @@
+.portfolio {
+  position: relative;
+  padding: 120px 8%;
+  background: radial-gradient(100% 100% at 50% 0%, #ffffff 0%, #f8fafc 100%);
+  text-align: center;
+  overflow: hidden;
+}
+
+/* ==========================================
+   AMBIENT BACKGROUND VISUAL BLOOMS
+========================================== */
+.portfolio .blob {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  filter: blur(140px);
+  z-index: 0;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.portfolio .blob-port-1 {
+  background: #2563eb;
+  top: 15%;
+  left: -15%;
+}
+
+.portfolio .blob-port-2 {
+  background: #60a5fa;
+  bottom: 10%;
+  right: -15%;
+}
+
+/* ==========================================
+   HEADING STYLES & SHINE ENGINE
+========================================== */
+.portfolioHeading {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: 0 auto 65px;
+}
+
+.sectionTag {
+  display: inline-block;
+  padding: 8px 18px;
+  background: #eff6ff;
+  color: #2563eb;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  border: 1px solid #dbeafe;
+  letter-spacing: 0.5px;
+}
+
+.portfolio h2.shine-text-portfolio {
+  font-size: 44px;
+  font-weight: 800;
+  margin: 0 0 16px 0;
+  letter-spacing: -1px;
+  background: linear-gradient(
+    90deg,
+    #0f172a 0%,
+    #0f172a 42%,
+    #2563eb 50%,
+    #0f172a 58%,
+    #0f172a 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: portfolioTextShine 8s linear infinite;
+}
+
+@keyframes portfolioTextShine {
+  0% { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+
+.portfolioSubtitle {
+  color: #475569;
+  font-size: 18px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* ==========================================
+   CARD STACK SYSTEM GRID
+========================================== */
+.portfolioGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 32px;
+  margin-bottom: 60px;
+}
+
+/* ==========================================
+   PROJECT SHIMMER ROTATION ARCHITECTURE
+========================================== */
+.projectCard.shimmer-card {
+  position: relative;
+  overflow: hidden;
+  padding: 1px !important;
+  background: rgba(15, 23, 42, 0.05);
+  border: none !important;
+  border-radius: 24px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.projectCard.shimmer-card::before,
+.viewAll.shimmer-card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  animation: rotateShimmer 10s linear infinite;
+  z-index: -2;
+}
+
+@keyframes rotateShimmer {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.card-inner-portfolio {
+  position: relative;
+  background: #ffffff !important;
+  border-radius: 23px;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+/* Luxury Interactive Internal Glow Sheet */
+.card-inner-portfolio .card-dock-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(37, 99, 235, 0.04), transparent 75%);
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+  z-index: 2;
+  border-radius: 23px;
+}
+
+.projectCard.shimmer-card:hover .card-dock-glow {
+  opacity: 1;
+}
+
+.projectCard.shimmer-card:hover {
+  box-shadow: 0 25px 50px rgba(15, 23, 42, 0.08);
+}
+
+.imageWrapper {
+  position: relative;
+  overflow: hidden;
+  background: #0f172a;
+  z-index: 3;
+}
+
+.imageWrapper img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+}
+
+.imageOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(15, 23, 42, 0.88) 0%, rgba(15, 23, 42, 0.2) 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 4;
+}
+
+.projectCard:hover .imageOverlay {
+  opacity: 1;
+}
+
+.overlayBtn {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #2563eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+  text-decoration: none;
+}
+
+/* ==========================================
+   CARD METRICS & TEXT SYSTEM
+========================================== */
+.projectContent {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  position: relative;
+  z-index: 3;
+}
+
+.projectCategory {
+  display: inline-block;
+  width: fit-content;
+  background: #f1f5f9;
+  color: #475569;
+  padding: 6px 14px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 16px;
+  border: 1px solid #e2e8f0;
+}
+
+.projectContent h3 {
+  font-size: 24px;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 12px 0;
+  letter-spacing: -0.5px;
+}
+
+.projectContent p {
+  color: #64748b;
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+  flex: 1;
+}
+
+/* ==========================================
+   HIGH-END MOUSE-TRACKING SPOTLIGHT BUTTONS
+========================================== */
+.btn.projectBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 14px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  color: #0f172a;
+  border-radius: 14px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+  overflow: hidden;
+  z-index: 1;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.btn.projectBtn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%), 
+    rgba(255, 255, 255, 0.3) 0%, 
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.projectCard:hover .btn.projectBtn::before {
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%), 
+    rgba(255, 255, 255, 0.35) 0%, 
+    transparent 60%
+  );
+}
+
+.btn.projectBtn:hover::before {
+  opacity: 1;
+}
+
+.projectCard:hover .btn.projectBtn {
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  border-color: transparent;
+  color: #ffffff;
+}
+
+.btn.projectBtn span {
+  z-index: 3;
+}
+
+.btnIcon {
+  font-size: 13px;
+}
+
+/* ==========================================
+   VIEW ALL LINK SPOTLIGHT FRAMEWORK
+========================================== */
+.portfolioFooter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+}
+
+.btn.viewAll {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px 36px;
+  background: #0f172a;
+  color: #ffffff;
+  text-decoration: none;
+  border-radius: 100px;
+  font-size: 16px;
+  font-weight: 600;
+  overflow: hidden;
+  z-index: 1;
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.15);
+  border: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.btn.viewAll::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%), 
+    rgba(255, 255, 255, 0.2) 0%, 
+    transparent 60%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.btn.viewAll:hover::before {
+  opacity: 1;
+}
+
+.btn.viewAll:hover {
+  background: #2563eb;
+  transform: translateY(-4px);
+  box-shadow: 0 15px 30px rgba(37, 99, 235, 0.3);
+}
+
+.btn.viewAll span {
+  z-index: 3;
+}
+
+.arrowIcon {
+  font-size: 14px;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.viewAll:hover .arrowIcon {
+  transform: translateX(5px);
+}
+
+/* ==========================================
+   RESPONSIVE RETREAT OVERLAYS
+========================================== */
+@media (max-width: 992px) {
+  .portfolio {
+    padding: 90px 6%;
+  }
+
+  .portfolio h2.shine-text-portfolio {
+    font-size: 36px;
+  }
+}
+
+@media (max-width: 768px) {
+  .portfolioGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .portfolioSubtitle {
+    font-size: 16px;
+  }
+
+  .btn.viewAll {
+    width: 100%;
+    padding: 14px;
+  }
+}
