@@ -1,0 +1,5 @@
+User-agent: *
+
+Allow: /
+
+Sitemap: https://skwebsolutions.co.in/sitemap.xml
