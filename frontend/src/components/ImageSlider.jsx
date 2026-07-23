@@ -1,29 +1,29 @@
 import React, { useState, useRef, useEffect } from "react";
-// Import your local custom image directly from your assets folder
 import travelJavid from "../assets/travel_javid.png";
 import "../styles/ImageSlider.css";
 
-function ImageSlider({ 
-  // Configured with your asset as the default live layout view
-  beforeImage = travelJavid, 
-  
-  // Placeholder image for the secondary/after layer comparison view
-  afterImage = "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800" 
+function ImageSlider({
+  beforeImage = travelJavid,
+
+  afterImage =
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=800",
 }) {
-  const [sliderPosition, setSliderPosition] = useState(50); // percentage (0 to 100)
+  const [sliderPosition, setSliderPosition] = useState(50);
   const [isDragging, setIsDragging] = useState(false);
+
   const containerRef = useRef(null);
 
   const handleMove = (clientX) => {
     if (!containerRef.current) return;
+
     const rect = containerRef.current.getBoundingClientRect();
+
     const x = clientX - rect.left;
+
     let percentage = (x / rect.width) * 100;
-    
-    // Bounds tracking check
-    if (percentage < 0) percentage = 0;
-    if (percentage > 100) percentage = 100;
-    
+
+    percentage = Math.max(0, Math.min(100, percentage));
+
     setSliderPosition(percentage);
   };
 
@@ -32,9 +32,20 @@ function ImageSlider({
     setIsDragging(true);
   };
 
+  const handleKeyDown = (e) => {
+    if (e.key === "ArrowLeft") {
+      setSliderPosition((prev) => Math.max(prev - 2, 0));
+    }
+
+    if (e.key === "ArrowRight") {
+      setSliderPosition((prev) => Math.min(prev + 2, 100));
+    }
+  };
+
   useEffect(() => {
     const handlePointerMove = (e) => {
       if (!isDragging) return;
+
       handleMove(e.clientX);
     };
 
@@ -55,38 +66,56 @@ function ImageSlider({
 
   return (
     <div className="slider-wrapper">
-      <div 
-        ref={containerRef} 
+      <div
+        ref={containerRef}
         className={`slider-container ${isDragging ? "dragging" : ""}`}
         onPointerDown={handlePointerDown}
+        onKeyDown={handleKeyDown}
+        tabIndex={0}
+        role="slider"
+        aria-label="Website before and after comparison"
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={Math.round(sliderPosition)}
       >
-        {/* Underlay / After State Image */}
-        <img 
-          src={afterImage} 
-          alt="After look" 
-          className="slider-image image-after" 
+        {/* Background Image */}
+        <img
+          src={afterImage}
+          alt="Modern responsive website design preview"
+          className="slider-image image-after"
+          loading="lazy"
+          decoding="async"
           draggable="false"
         />
 
-        {/* Overlay / Before State Image Wrapper */}
-        <div 
-          className="image-before-wrapper" 
-          style={{ clipPath: `inset(0 ${100 - sliderPosition}% 0 0)` }}
+        {/* Foreground Image */}
+        <div
+          className="image-before-wrapper"
+          style={{
+            clipPath: `inset(0 ${100 - sliderPosition}% 0 0)`,
+          }}
         >
-          <img 
-            src={beforeImage} 
-            alt="Before look" 
-            className="slider-image image-before" 
+          <img
+            src={beforeImage}
+            alt="SK Web Solutions project - Javid Tours & Travels website"
+            className="slider-image image-before"
+            loading="eager"
+            decoding="async"
             draggable="false"
           />
         </div>
 
-        {/* Draggable Split Divider Line & Handle Controls */}
-        <div 
-          className="slider-divider-line" 
-          style={{ left: `${sliderPosition}%` }}
+        {/* Slider Handle */}
+        <div
+          className="slider-divider-line"
+          style={{
+            left: `${sliderPosition}%`,
+          }}
         >
-          <div className="slider-handle-button">
+          <div
+            className="slider-handle-button"
+            aria-hidden="true"
+          >
             <span className="arrow-left">&lt;</span>
             <span className="arrow-right">&gt;</span>
           </div>

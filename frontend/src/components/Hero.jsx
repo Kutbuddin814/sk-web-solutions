@@ -8,7 +8,7 @@ import {
   FaWhatsapp,
 } from "react-icons/fa";
 import { handleButtonMouseMove } from "../utils/trackMouse";
-import ImageSlider from "./ImageSlider"; 
+import ImageSlider from "./ImageSlider";
 import "../styles/Hero.css";
 
 // Parent Container Orchestration
@@ -73,29 +73,34 @@ function Hero() {
             <div className="card-dock-glow" />
 
             <motion.div className="heroTag" variants={textItemVariants}>
-              🚀 Premium Web Design & Development
+              🚀 Professional Web Design & Website  Development Company in Goa
             </motion.div>
 
             <motion.h1 variants={textItemVariants}>
-              We Build <span className="shine-text-hero">High-Converting Websites</span> That Drive Business Growth.
+              Professional{" "}
+              <span className="shine-text-hero">
+                Web Design & Website Development
+              </span>{" "}
+              in Goa That Helps Businesses Grow
             </motion.h1>
 
             <motion.p className="heroDesc" variants={textItemVariants}>
-              We design modern, lighting-fast, and SEO-friendly web architectures tailored 
-              for local businesses, global agencies, and startups. Built to turn casual 
-              visitors into loyal customers.
+              SK Web Solutions creates modern, fast, and SEO-friendly websites for
+              businesses, startups, and professionals in Goa and across India. We
+              specialize in business websites, e-commerce stores, React applications,
+              and MERN stack development that help businesses grow online.
             </motion.p>
 
             {/* FEATURES BADGES */}
             <motion.div className="heroFeatures" variants={textItemVariants}>
               <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.98 }}>
-                <FaCheckCircle /> Responsive Layouts
+                <FaCheckCircle /> Responsive Design
               </motion.div>
               <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.98 }}>
-                <FaCheckCircle /> SEO Architecture
+                <FaCheckCircle /> SEO Optimized
               </motion.div>
               <motion.div whileHover={{ scale: 1.04, y: -2 }} whileTap={{ scale: 0.98 }}>
-                <FaCheckCircle /> Blazing Fast Speed
+                <FaCheckCircle /> Lightning Fast Performance
               </motion.div>
             </motion.div>
 
@@ -103,6 +108,7 @@ function Hero() {
             <motion.div className="heroButtons" variants={textItemVariants}>
               <motion.button
                 className="btn primaryBtn"
+                aria-label="Get a free website development quote"
                 onClick={() => scrollToSection("contact")}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.98 }}
@@ -114,6 +120,7 @@ function Hero() {
 
               <motion.button
                 className="btn secondaryBtn"
+                aria-label="View our portfolio"
                 onClick={() => scrollToSection("portfolio")}
                 whileHover={{ y: -4 }}
                 whileTap={{ scale: 0.98 }}
@@ -134,14 +141,14 @@ function Hero() {
         transition={{ duration: 0.8, cubicBezier: [0.16, 1, 0.3, 1], delay: 0.2 }}
       >
         <div className="interactiveWrapper">
-          
+
           {/* Top Floating Metric Badge */}
           <motion.div
             className="floatingWrapper topPosition"
             variants={floatAnimation(-14, 4)}
             animate="animate"
           >
-            <motion.div 
+            <motion.div
               className="shimmer-card floatingCard"
               whileHover={{ scale: 1.06, y: -4 }}
               transition={{ type: "spring", stiffness: 300 }}
@@ -149,7 +156,7 @@ function Hero() {
               <div className="card-inner-floating">
                 <FaRocket className="cardIcon rocket" />
                 <div>
-                  <h4>5+</h4>
+                  <div className="metricNumber">5+</div>
                   <span>Projects Live</span>
                 </div>
               </div>
@@ -162,7 +169,7 @@ function Hero() {
             variants={floatAnimation(14, 4.5)}
             animate="animate"
           >
-            <motion.div 
+            <motion.div
               className="shimmer-card floatingCard"
               whileHover={{ scale: 1.06, y: -4 }}
               transition={{ type: "spring", stiffness: 300 }}
@@ -178,7 +185,7 @@ function Hero() {
           </motion.div>
 
           {/* Premium Mac / Safari App Shell Wrapper */}
-          <motion.div 
+          <motion.div
             className="shimmer-card browser"
             variants={floatAnimation(-8, 6)}
             animate="animate"
@@ -191,27 +198,27 @@ function Hero() {
                   <span></span>
                 </div>
                 <div className="safariAddressField">
-                  <span className="secureLock">🔒</span> www.agencyportfolio.com
+                  <span className="secureLock">🔒</span> www.skwebsolutions.co.in
                 </div>
               </div>
 
               <div className="browserContent">
                 <div className="browserMainDisplay">
-                  
+
                   {/* Embedded interactive custom split slider container */}
                   <div className="showcaseHeroScreen">
                     <ImageSlider />
-                    
+
                     {/* Overlaid Brand Metadata */}
                     <div className="projectOverlayBrand">
                       <h4>Javid Tours & Travels</h4>
                       <span>Premium Transport in Goa</span>
                     </div>
                   </div>
-                  
+
                   {/* Case Study Spec Sheets */}
                   <div className="projectMetaStats">
-                    <h6>Case Study</h6>
+                    <p className="caseStudyTitle">Case Study</p>
                     <p className="metaField"><strong>Industry:</strong> Travel & Logistics</p>
                     <p className="metaField"><strong>Tech:</strong> React / Custom CSS</p>
                     <div className="metricBadgeGrowth">
@@ -223,7 +230,7 @@ function Hero() {
                 {/* Lower Navigation Thumbnails */}
                 <div className="browserCards">
                   <div className="portfolioMiniThumb activeThumb">
-                    <h6>Travel Platform</h6>
+                    <p className="thumbTitle">Travel Platform</p>
                     <span>Goa transport booking</span>
                   </div>
                   <div className="portfolioMiniThumb">
@@ -243,7 +250,8 @@ function Hero() {
           <motion.a
             href="https://wa.me/919175869470"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
+            aria-label="Chat with SK Web Solutions on WhatsApp"
             className="chatBadge"
             variants={floatAnimation(-6, 3.5)}
             animate="animate"
