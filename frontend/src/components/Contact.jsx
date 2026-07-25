@@ -191,7 +191,7 @@ function Contact() {
         </div>
       </motion.div>
 
-      {/* RIGHT SECTION CARD */}
+            {/* RIGHT SECTION CARD */}
       <motion.div
         className="contactCard"
         initial={{ opacity: 0, y: 40 }}
@@ -200,49 +200,95 @@ function Contact() {
         viewport={{ once: true, margin: "-100px" }}
       >
         <div className="card-inner layout-card-right">
-          <h3>Why Choose SK Web Solutions?</h3>
+          <span className="subtitle">OUR PROCESS</span>
+          <h3>How We'll Build Your Website</h3>
 
-          <motion.div 
+          <p className="processIntro">
+            From your first idea to the final launch, every project follows a
+            simple, transparent process so you always know what's happening.
+          </p>
+
+          <motion.div
             className="featureList"
             variants={containerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true }}
           >
-            <motion.div className="feature" variants={itemVariants} whileHover={{ x: 4 }}>
-              <FaCheckCircle className="checkIcon" />
+            <motion.div
+              className="feature"
+              variants={itemVariants}
+              whileHover={{ x: 4 }}
+            >
+              <div className="iconWrapper phone">
+                <span>01</span>
+              </div>
+
               <div>
-                <h5>Modern & Responsive Layouts</h5>
-                <p>Looks gorgeous on mobile, tablets, and desktops.</p>
+                <h5>Free Consultation</h5>
+                <p>
+                  We discuss your business, goals, target audience, and the
+                  features you need.
+                </p>
               </div>
             </motion.div>
 
-            <motion.div className="feature" variants={itemVariants} whileHover={{ x: 4 }}>
-              <FaCheckCircle className="checkIcon" />
+            <motion.div
+              className="feature"
+              variants={itemVariants}
+              whileHover={{ x: 4 }}
+            >
+              <div className="iconWrapper email">
+                <span>02</span>
+              </div>
+
               <div>
-                <h5>Blazing Fast & SEO Ready</h5>
-                <p>Optimized architecture to rank well on Google.</p>
+                <h5>Design & Planning</h5>
+                <p>
+                  A clean, modern design is created to match your brand and give
+                  visitors the best experience.
+                </p>
               </div>
             </motion.div>
 
-            <motion.div className="feature" variants={itemVariants} whileHover={{ x: 4 }}>
-              <FaCheckCircle className="checkIcon" />
+            <motion.div
+              className="feature"
+              variants={itemVariants}
+              whileHover={{ x: 4 }}
+            >
+              <div className="iconWrapper whatsapp">
+                <span>03</span>
+              </div>
+
               <div>
-                <h5>Clear, Transparent Pricing</h5>
-                <p>High-quality digital products tailored to your budget.</p>
+                <h5>Development</h5>
+                <p>
+                  Your website is built using modern technologies with speed,
+                  responsiveness, and SEO in mind.
+                </p>
               </div>
             </motion.div>
 
-            <motion.div className="feature" variants={itemVariants} whileHover={{ x: 4 }}>
-              <FaCheckCircle className="checkIcon" />
+            <motion.div
+              className="feature"
+              variants={itemVariants}
+              whileHover={{ x: 4 }}
+            >
+              <div className="iconWrapper location">
+                <span>04</span>
+              </div>
+
               <div>
-                <h5>Free Strategic Consultation</h5>
-                <p>We map out your project goals before you spend a dime.</p>
+                <h5>Launch & Support</h5>
+                <p>
+                  After testing, your website goes live and ongoing support is
+                  available whenever you need updates.
+                </p>
               </div>
             </motion.div>
           </motion.div>
 
-          <motion.a 
+          <motion.a
             href="https://wa.me/919175869470"
             target="_blank"
             rel="noreferrer"
@@ -251,7 +297,8 @@ function Contact() {
             whileTap={{ scale: 0.98 }}
             onMouseMove={handleButtonMouseMove}
           >
-            <span>Start Your Project Now</span> <FaArrowRight style={{ zIndex: 3 }} />
+            <span>Let's Build Something Amazing</span>
+            <FaArrowRight style={{ zIndex: 3 }} />
           </motion.a>
         </div>
       </motion.div>

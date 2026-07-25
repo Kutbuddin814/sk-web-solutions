@@ -443,3 +443,13 @@
     font-size: 14px;
   }
 }
+.processIntro {
+  margin: 0.75rem 0 1.5rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.iconWrapper span {
+  font-size: 1rem;
+  font-weight: 700;
+}

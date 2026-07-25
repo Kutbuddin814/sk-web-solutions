@@ -38,7 +38,7 @@ function About() {
             transition={{ duration: 0.6 }}
           >
             <span className="sectionTag">About SK Web Solutions</span>
-            <h2>Professional Website Development Company in Goa</h2>
+            <h2> Website Development in Goa</h2>
             
             <p className="aboutIntro">
               SK Web Solutions helps startups, local businesses, and growing brands establish a 

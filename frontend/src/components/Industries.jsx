@@ -21,7 +21,6 @@ const industries = [
   { img: i5, title: "Clinics" },
   { img: i6, title: "Gyms & Fitness" },
   { img: i7, title: "Schools & Institutes" },
-  { img: i8, title: "Corporate Businesses" },
 ];
 
 function Industries() {

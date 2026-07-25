@@ -41,12 +41,6 @@ const features = [
     desc: "We stand by our deployment. Enjoy ongoing post-launch maintenance, troubleshooting, and direct updates.",
     colorClass: "support",
   },
-  {
-    icon: <FaShieldAlt />,
-    title: "Reliable & Secure",
-    desc: "Hardened, stable web structures deploying security frameworks to keep corporate databases safe.",
-    colorClass: "secure",
-  },
 ];
 
 // Parent container layout variants
